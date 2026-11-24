@@ -77,6 +77,14 @@ export default function SiteFooter({
               </li>
               <li>
                 <Link
+                  href="/commerce-systems"
+                  className="transition-colors hover:text-[#F0F2FF]"
+                >
+                  Commerce Systems
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/pricing"
                   className="transition-colors hover:text-[#F0F2FF]"
                 >

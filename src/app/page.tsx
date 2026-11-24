@@ -29,6 +29,7 @@ export default function Home() {
       <StatBand />
       <Services />
       <AIServices />
+      <CommerceTeaser />
       <HowWeWork />
       <OurWork />
       <SuccessCards />
@@ -58,6 +59,41 @@ function Hero() {
           aria-hidden
           className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-40 bg-gradient-to-b from-transparent to-[#03040A]"
         />
+      </div>
+    </section>
+  );
+}
+
+function CommerceTeaser() {
+  return (
+    <section className="relative border-t border-[rgba(201,168,76,0.08)] bg-[#070910]">
+      <div className="mx-auto max-w-7xl px-6 py-20 sm:px-8 sm:py-24">
+        <div className="grid gap-8 rounded-3xl border border-[rgba(201,168,76,0.25)] bg-gradient-to-br from-[#C9A84C]/[0.08] to-transparent p-6 sm:p-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
+          <div>
+            <h2 className="font-[var(--font-playfair)] text-3xl tracking-tight text-[#F0F2FF] sm:text-5xl">
+              Zenith Commerce Systems
+            </h2>
+            <p className="mt-3 text-sm font-medium tracking-wide text-[#E5C76B]">
+              A division of Zenith AI Solutions
+            </p>
+            <p className="mt-6 font-[var(--font-playfair)] text-xl italic text-[#D5DAE3]">
+              POS, payments, online ordering, e-commerce, and AI for independent businesses
+            </p>
+            <p className="mt-4 max-w-2xl leading-relaxed text-[#B0B8C6]">
+              We build online stores, restaurant ordering websites, and AI tools for independent
+              businesses. We&apos;re also developing Zenith Counter POS and payment integration
+              options for in-store checkout.
+            </p>
+          </div>
+          <div className="lg:justify-self-end">
+            <a
+              href="/commerce-systems"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#C9A84C] px-7 text-sm font-semibold text-[#070910] shadow-[0_8px_24px_-8px_rgba(201,168,76,0.55)] transition-colors duration-200 hover:bg-[#FFE08A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFE08A]"
+            >
+              Explore Commerce Systems
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

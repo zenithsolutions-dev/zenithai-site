@@ -10,6 +10,7 @@ import ZenithMark from "./ZenithMark";
 // home page or one of the dedicated /about, /pricing, /contact pages.
 const navLinks = [
   { href: "/services", label: "Services" },
+  { href: "/commerce-systems", label: "Commerce Systems" },
   { href: "/pricing", label: "Pricing" },
   { href: "/#examples", label: "Results" },
   { href: "/blog", label: "Blog" },
@@ -59,7 +60,7 @@ export default function SiteNav({ calendlyUrl }: { calendlyUrl: string }) {
           <ZenithMark className="h-11 w-auto transition-opacity duration-500 group-hover:opacity-90" />
         </Link>
 
-        <nav className="hidden items-center gap-10 text-sm tracking-wide text-[#8892A4] md:flex">
+        <nav className="hidden items-center gap-5 whitespace-nowrap text-sm tracking-wide text-[#8892A4] lg:flex xl:gap-10">
           {navLinks.map((l) => (
             <Link
               key={l.href}
@@ -76,7 +77,7 @@ export default function SiteNav({ calendlyUrl }: { calendlyUrl: string }) {
             href={calendlyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/cta hidden items-center gap-1.5 rounded-full border border-[#C9A84C] px-5 py-2 text-sm font-medium text-[#C9A84C] transition-all duration-300 hover:bg-[#C9A84C] hover:text-[#070910] hover:shadow-[0_0_20px_rgba(201,168,76,0.35)] md:inline-flex"
+            className="group/cta hidden items-center gap-1.5 rounded-full border border-[#C9A84C] px-5 py-2 text-sm font-medium text-[#C9A84C] transition-all duration-300 hover:bg-[#C9A84C] hover:text-[#070910] hover:shadow-[0_0_20px_rgba(201,168,76,0.35)] lg:inline-flex"
           >
             Book a call
             <ArrowUpRight
@@ -89,7 +90,7 @@ export default function SiteNav({ calendlyUrl }: { calendlyUrl: string }) {
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
             onClick={() => setIsOpen((v) => !v)}
-            className="rounded-md p-2 text-[#8892A4] transition-colors hover:text-[#C9A84C] md:hidden"
+            className="rounded-md p-2 text-[#8892A4] transition-colors hover:text-[#C9A84C] lg:hidden"
           >
             {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -103,7 +104,7 @@ export default function SiteNav({ calendlyUrl }: { calendlyUrl: string }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 top-[72px] z-40 flex flex-col gap-8 overflow-y-auto bg-[#03040A]/95 px-8 pt-12 pb-16 backdrop-blur-2xl md:hidden"
+            className="fixed inset-0 top-[72px] z-40 flex flex-col gap-8 overflow-y-auto bg-[#03040A]/95 px-8 pt-12 pb-16 backdrop-blur-2xl lg:hidden"
           >
             <nav className="flex flex-col gap-7">
               {navLinks.map((l, i) => (

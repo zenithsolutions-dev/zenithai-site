@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 type PortfolioItem = {
   tag: string;
@@ -12,11 +12,51 @@ type PortfolioItem = {
   techTags: string[];
   href: string;
   linkLabel: string;
-  imageSrc: string;
-  imageAlt: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  /** Shown instead of a screenshot when there is nothing public to show (phone agents). */
+  logos?: { name: string; src?: string }[];
 };
 
+const isExternal = (href: string) => href.startsWith("http");
+
 const portfolio: PortfolioItem[] = [
+  {
+    tag: "Restaurant POS · Kiosk",
+    title: "Restaurant POS and self-order kiosk",
+    description:
+      "A cashier, self-order kiosk, and kitchen screen built for Al's Drive-In (Nepean and Osgoode) and Milano Pizza (Orleans and Osgoode). Each branch runs its own menu, with phone and online orders arriving at the same counter.",
+    techTags: ["Android tablets", "Kitchen printing", "Offline-ready"],
+    href: "/commerce-systems",
+    linkLabel: "See Commerce Systems",
+    imageSrc: "/portfolio-restaurant-pos.webp",
+    imageAlt: "Milano Pizza cashier screen with the Milano and Al's menus and a current order",
+  },
+  {
+    tag: "AI Phone Agents",
+    title: "Phone agents that answer every call",
+    description:
+      "AI phone agents built for Al's Drive-In (Nepean and Osgoode), Milano Pizza, and The UPS Store (Kanata and Alta Vista). They answer questions, take orders and messages, and pass the caller to staff when a person is needed.",
+    techTags: ["Voice AI", "Order taking", "Staff hand-off"],
+    href: "/services/ai-automation-ottawa",
+    linkLabel: "AI automation",
+    logos: [
+      { name: "Al's Drive-In" },
+      { name: "Milano Pizza", src: "/logos/milano-pizza.png" },
+      { name: "The UPS Store", src: "/logos/ups-store.svg" },
+    ],
+  },
+  {
+    tag: "Website · Mortgages & Lending",
+    title: "Marwah Amer Capital Partners",
+    description:
+      "A website for an Ottawa mortgage and business lending firm, with Islamic and conventional mortgage pages, a payment calculator, and live rates.",
+    techTags: ["Next.js", "Calculator", "Local SEO"],
+    href: "https://marwahamer.com",
+    linkLabel: "Visit site",
+    imageSrc: "/portfolio-marwahamer.webp",
+    imageAlt: "Marwah Amer Capital Partners website home page",
+  },
   {
     tag: "E-Commerce · Art Prints",
     title: "Chromora",
@@ -62,7 +102,7 @@ function PortfolioCard({
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/5 bg-[#0D1017] transition-all duration-500 hover:border-[rgba(201,168,76,0.4)] hover:shadow-[0_0_60px_-10px_rgba(201,168,76,0.25)]"
+      className="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-white/5 bg-[#0D1017] transition-all duration-500 hover:border-[rgba(201,168,76,0.4)] hover:shadow-[0_0_60px_-10px_rgba(201,168,76,0.25)]"
     >
       {/* Gold top border */}
       <div
@@ -72,7 +112,21 @@ function PortfolioCard({
 
       {/* 16:9 preview image (or fallback) */}
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#070910]">
-        {imgError ? (
+        {item.logos ? (
+          <div className="absolute inset-0 flex flex-wrap content-center items-center justify-center gap-3 bg-gradient-to-br from-[#0D1017] via-[#070910] to-[#03040A] p-6">
+            {item.logos.map((l) =>
+              l.src ? (
+                <div key={l.name} className="relative h-14 w-36 rounded-xl bg-white px-4 py-2">
+                  <Image src={l.src} alt={l.name} fill sizes="144px" unoptimized={l.src.endsWith(".svg")} className="object-contain p-2" />
+                </div>
+              ) : (
+                <div key={l.name} className="flex h-14 w-36 items-center justify-center rounded-xl bg-white px-4 text-center font-[var(--font-playfair)] text-lg font-semibold text-[#9E1B22]">
+                  {l.name}
+                </div>
+              )
+            )}
+          </div>
+        ) : imgError || !item.imageSrc ? (
           <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#0D1017] via-[#070910] to-[#03040A]">
             <div
               aria-hidden
@@ -85,7 +139,7 @@ function PortfolioCard({
         ) : (
           <Image
             src={item.imageSrc}
-            alt={item.imageAlt}
+            alt={item.imageAlt ?? item.title}
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -123,15 +177,18 @@ function PortfolioCard({
 
         <a
           href={item.href}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...(isExternal(item.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-[#C9A84C] transition-colors hover:text-[#FFE08A] hover:underline"
         >
           {item.linkLabel}{" "}
-          <ArrowUpRight
-            size={14}
-            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
+          {isExternal(item.href) ? (
+            <ArrowUpRight
+              size={14}
+              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          ) : (
+            <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+          )}
         </a>
       </div>
     </motion.article>
@@ -165,24 +222,33 @@ export default function OurWork() {
             Featured case studies
           </p>
           <h2 className="font-[var(--font-playfair)] text-4xl tracking-tight text-[#F0F2FF] sm:text-6xl">
-            Two builds, in depth —{" "}
-            <span className="italic text-[#8892A4]">live and shipping.</span>
+            Recent builds,{" "}
+            <span className="italic text-[#8892A4]">in depth.</span>
           </h2>
           <p className="mt-6 max-w-xl text-[#8892A4]">
-            A closer look at two recent projects. Click through to see them
-            running in production — the rest of our client roster sits in the
-            marquee at the top of the page.
+            Websites, restaurant systems, and AI phone agents we have built for
+            local businesses. The rest of our client roster sits in the marquee
+            at the top of the page.
           </p>
         </motion.div>
 
         <div className="grid gap-6 md:grid-cols-2">
           {portfolio.map((p, i) => (
-            <PortfolioCard
+            <div
               key={p.title}
-              item={p}
-              delay={i * 0.15}
-              reduceMotion={reduceMotion}
-            />
+              className={
+                // An odd last card sits centred under the pair above instead of alone on the left.
+                i === portfolio.length - 1 && portfolio.length % 2 === 1
+                  ? "flex md:col-span-2 md:w-[calc(50%-0.75rem)] md:justify-self-center"
+                  : "flex"
+              }
+            >
+              <PortfolioCard
+                item={p}
+                delay={(i % 2) * 0.15}
+                reduceMotion={reduceMotion}
+              />
+            </div>
           ))}
         </div>
       </div>

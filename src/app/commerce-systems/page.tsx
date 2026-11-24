@@ -106,6 +106,26 @@ const steps = [
   },
 ];
 
+const restaurants = [
+  {
+    brand: "Al's Drive-In",
+    name: "Al's Drive-In, Nepean",
+    text: "Cashier and self-order kiosk for a burger and fries menu, with burgers and fries built step by step and phone orders arriving at the counter.",
+  },
+  {
+    brand: "Milano Pizza",
+    logo: "/logos/milano-pizza.png",
+    name: "Milano Pizza, Orleans",
+    text: "Cashier, kiosk, and kitchen screen for a full pizza menu with sizes, toppings, and deals, plus phone orders from its AI phone agent.",
+  },
+  {
+    brand: "Milano Pizza",
+    logo: "/logos/milano-pizza.png",
+    name: "Milano Pizza, Osgoode",
+    text: "One cashier for two menus: Milano Pizza and Al's Drive-In side by side, with both sent to the kitchen on a single ticket.",
+  },
+];
+
 const faqs = [
   {
     q: "Is Zenith Counter available now?",
@@ -298,6 +318,65 @@ export default function CommerceSystemsPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Restaurant POS work */}
+      <section className="border-b border-white/5 bg-[#070910]">
+        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-8 sm:py-28">
+          <h2 className={`${sectionHeading} max-w-3xl`}>
+            Restaurant systems <span className="italic text-[#8892A4]">we’ve built</span>
+          </h2>
+          <p className="mt-6 max-w-2xl leading-relaxed text-[#B0B8C6]">
+            Before Zenith Counter, we built custom point-of-sale systems for local restaurants: a
+            cashier, a self-order kiosk, and a kitchen screen, each set up around the branch’s own
+            menu.
+          </p>
+          <div className="mt-14 grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
+            <figure className="overflow-hidden rounded-2xl border border-white/10">
+              <Image
+                src="/portfolio-restaurant-pos.webp"
+                alt="Milano Pizza cashier screen with the Milano and Al's menus and a current order"
+                width={1600}
+                height={900}
+                sizes="(min-width: 1024px) 60vw, 100vw"
+                className="h-auto w-full"
+              />
+              <figcaption className="border-t border-white/10 px-5 py-3 text-sm text-[#8892A4]">
+                Cashier screen
+              </figcaption>
+            </figure>
+            <figure className="overflow-hidden rounded-2xl border border-white/10">
+              <Image
+                src="/portfolio-restaurant-kiosk.webp"
+                alt="Milano Pizza self-order kiosk showing menu sections with photos"
+                width={1600}
+                height={900}
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="h-auto w-full"
+              />
+              <figcaption className="border-t border-white/10 px-5 py-3 text-sm text-[#8892A4]">
+                Self-order kiosk
+              </figcaption>
+            </figure>
+          </div>
+          <ul className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
+            {restaurants.map((r) => (
+              <li key={r.name} className="border-t border-[rgba(201,168,76,0.35)] pt-6">
+                <div className="flex h-14 w-40 items-center justify-center rounded-xl bg-white px-4">
+                  {r.logo ? (
+                    <Image src={r.logo} alt={r.brand} width={135} height={48} className="h-9 w-auto" />
+                  ) : (
+                    <span className="font-[var(--font-playfair)] text-lg font-semibold text-[#9E1B22]">
+                      {r.brand}
+                    </span>
+                  )}
+                </div>
+                <h3 className="mt-5 text-lg font-medium text-[#F0F2FF]">{r.name}</h3>
+                <p className="mt-3 leading-relaxed text-[#B0B8C6]">{r.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

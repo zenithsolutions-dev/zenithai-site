@@ -24,6 +24,9 @@ const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
   display: "swap",
+  // Nothing renders in Playfair today: Tailwind 4 compiles font-[var(--font-playfair)]
+  // to font-weight, so headings show in Inter. Preload it again if that is fixed.
+  preload: false,
 });
 
 const TITLE = "Zenith AI — AI-powered marketing for Ottawa small businesses";
@@ -187,20 +190,19 @@ export default function RootLayout({
             __html: JSON.stringify(localBusinessJsonLd),
           }}
         />
-        <SmoothScroll>
-          <div
-            id="top"
-            className="flex flex-1 flex-col bg-[#03040A] text-[#F0F2FF]"
-          >
-            <SiteNav calendlyUrl={CALENDLY_URL} />
-            <main className="flex-1">{children}</main>
-            <SiteFooter
-              calendlyUrl={CALENDLY_URL}
-              contactEmail={CONTACT_EMAIL}
-              contactPhones={[...CONTACT_PHONES]}
-            />
-          </div>
-        </SmoothScroll>
+        <SmoothScroll />
+        <div
+          id="top"
+          className="flex flex-1 flex-col bg-[#03040A] text-[#F0F2FF]"
+        >
+          <SiteNav calendlyUrl={CALENDLY_URL} />
+          <main className="flex-1">{children}</main>
+          <SiteFooter
+            calendlyUrl={CALENDLY_URL}
+            contactEmail={CONTACT_EMAIL}
+            contactPhones={[...CONTACT_PHONES]}
+          />
+        </div>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="lazyOnload"

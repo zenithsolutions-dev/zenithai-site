@@ -40,6 +40,8 @@ export default function SmoothScroll() {
             duration: 1.2,
             smoothWheel: true,
             autoRaf: true,
+            // Otherwise a link clicked mid-glide opens the next page part-way down.
+            stopInertiaOnNavigate: true,
           });
         },
         () => {} // chunk failed to load: native scroll keeps working

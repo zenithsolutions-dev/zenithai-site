@@ -62,14 +62,19 @@ export default function ParallaxBackdrop() {
     >
       {/* Parallax image layer — slightly larger than viewport so edges never expose */}
       <div ref={imageRef} className="absolute inset-0 origin-center will-change-transform">
-        <Image
-          src="/cityscape.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center [filter:brightness(0.7)_contrast(1.15)_saturate(0.95)]"
-        />
+        <picture>
+          {/* Phones only ever show the middle of the photo, so send just that part. */}
+          <source media="(max-aspect-ratio: 5/8)" srcSet="/cityscape-portrait.webp" />
+          <Image
+            src="/cityscape.webp"
+            alt=""
+            fill
+            loading="eager"
+            fetchPriority="high"
+            sizes="100vw"
+            className="object-cover object-center [filter:brightness(0.7)_contrast(1.15)_saturate(0.95)]"
+          />
+        </picture>
       </div>
 
       {/* Bottom 60% fade to deep background — anchors the hero into the page */}

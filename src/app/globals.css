@@ -71,7 +71,15 @@ body {
   border: 1px solid var(--border-subtle);
 }
 
+/* Hero text entrance — used in HeroText */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(var(--rise-from)); }
+}
+
 /* Gold underline draw — used in HeroText */
+@keyframes hero-underline-draw {
+  from { width: 0%; }
+}
 .hero-underline {
   position: relative;
   display: inline-block;
@@ -82,13 +90,10 @@ body {
   bottom: -4px;
   left: 0;
   height: 2px;
-  width: 0%;
+  width: 100%;
   background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-bright));
   border-radius: 2px;
-  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.hero-underline.in-view::after {
-  width: 100%;
+  animation: hero-underline-draw 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.9s backwards;
 }
 
 /* Scan line — used in DashboardMockup */
@@ -126,6 +131,14 @@ body {
 }
 .live-pulse {
   animation: live-pulse 1.8s ease-in-out infinite;
+}
+
+/* Mobile menu entries slide in one after another — used in SiteNav */
+@keyframes menu-item-in {
+  from { opacity: 0; transform: translateX(-20px); }
+}
+.menu-item-in {
+  animation: menu-item-in 0.4s ease-out backwards;
 }
 
 /* Marquee — kept from prior implementation */
@@ -179,16 +192,15 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .float-bob,
+  .hero-rise,
+  .hero-underline::after,
   .live-pulse,
+  .menu-item-in,
   .scanline::before,
   .particle {
     animation: none !important;
   }
   .particle {
     opacity: 0 !important;
-  }
-  .hero-underline::after {
-    transition: none !important;
-    width: 100% !important;
   }
 }

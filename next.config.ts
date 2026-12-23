@@ -42,7 +42,7 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
-        source: "/cityscape.jpg",
+        source: "/:file(cityscape.*\\.webp)",
         headers: [
           {
             key: "Cache-Control",

@@ -387,8 +387,8 @@ export default function CommerceSystemsPage() {
             <Image
               src="/portfolio-chromora.jpg"
               alt="Chromora canvas art print store preview"
-              width={1200}
-              height={750}
+              width={1280}
+              height={1014}
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="h-auto w-full"
             />

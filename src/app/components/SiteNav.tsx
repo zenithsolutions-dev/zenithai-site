@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import ZenithMark from "./ZenithMark";
@@ -20,6 +20,7 @@ const navLinks = [
 export default function SiteNav({ calendlyUrl }: { calendlyUrl: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -29,13 +30,22 @@ export default function SiteNav({ calendlyUrl }: { calendlyUrl: string }) {
   }, []);
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!isOpen) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setIsOpen(false);
+      toggleRef.current?.focus();
+    };
+    // Turning a tablet sideways hides the menu (lg:hidden); without this the page stays unscrollable.
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onDesktop = () => setIsOpen(false);
+    document.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onDesktop);
     return () => {
       document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onDesktop);
     };
   }, [isOpen]);
 
@@ -85,9 +95,11 @@ export default function SiteNav({ calendlyUrl }: { calendlyUrl: string }) {
               />
             </a>
             <button
+              ref={toggleRef}
               type="button"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
+              aria-controls="mobile-menu"
               onClick={() => setIsOpen((v) => !v)}
               className="rounded-md p-2 text-[#8892A4] transition-colors hover:text-[#C9A84C] lg:hidden"
             >
@@ -100,6 +112,7 @@ export default function SiteNav({ calendlyUrl }: { calendlyUrl: string }) {
       {/* Outside the header on purpose: once scrolled, the header's backdrop-filter
           makes it the containing block for fixed children and clips the menu. */}
       <div
+        id="mobile-menu"
         className={`fixed inset-0 top-[72px] z-40 flex flex-col gap-8 overflow-y-auto bg-[#03040A]/95 px-8 pt-12 pb-16 backdrop-blur-2xl transition-[opacity,visibility] duration-[250ms] lg:hidden ${
           isOpen ? "opacity-100" : "invisible opacity-0"
         }`}

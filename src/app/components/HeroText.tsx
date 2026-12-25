@@ -35,7 +35,8 @@ export default function HeroText({ calendlyUrl }: { calendlyUrl: string }) {
                 style={riseWord(i)}
                 className="hero-rise mr-3 inline-block"
               >
-                {w}
+                {/* The space keeps the words apart for search engines and screen readers. */}
+                {w}{" "}
               </span>
             ))}
           </span>

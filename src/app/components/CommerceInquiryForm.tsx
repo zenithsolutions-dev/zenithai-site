@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { INTERESTS, buildInquiryMailto } from "../lib/commerceInquiry";
+import EmailOpenedNote from "./EmailOpenedNote";
 
 const fieldClass =
   "w-full rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 text-sm text-[#F0F2FF] placeholder:text-[#8892A4] transition-colors duration-200 focus:border-[rgba(201,168,76,0.6)] focus:outline-none focus:ring-1 focus:ring-[rgba(201,168,76,0.4)]";
@@ -129,20 +130,7 @@ export default function CommerceInquiryForm({ contactEmail }: { contactEmail: st
       </button>
 
       <div aria-live="polite" className="text-sm leading-relaxed">
-        {status === "opened" && (
-          <p className="text-[#D5DAE3]">
-            Your email app should now show the inquiry, addressed to {contactEmail}. Press send there and
-            we&apos;ll contact you using the details you provided. Nothing opened?{" "}
-            <a href={`mailto:${contactEmail}`} className="text-[#E5C76B] underline underline-offset-4">
-              Email {contactEmail}
-            </a>{" "}
-            or call{" "}
-            <a href="tel:+16136686851" className="text-[#E5C76B] underline underline-offset-4">
-              613-668-6851
-            </a>
-            .
-          </p>
-        )}
+        {status === "opened" && <EmailOpenedNote contactEmail={contactEmail} />}
         {status === "failed" && (
           <p className="text-[#F3A6A6]">
             Your inquiry could not be sent. Please try again or email{" "}

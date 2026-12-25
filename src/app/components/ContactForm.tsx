@@ -1,6 +1,7 @@
 "use client";
 
-import { type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
+import EmailOpenedNote from "./EmailOpenedNote";
 
 const inputClass =
   "w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-[#F0F2FF] placeholder:text-[#8892A4] transition-all duration-200 focus:border-[rgba(201,168,76,0.4)] focus:outline-none focus:ring-1 focus:ring-[rgba(201,168,76,0.25)]";
@@ -11,8 +12,18 @@ const inputClass =
  * mailto endpoint is reported as an insecure form (Mixed Content) on HTTPS.
  * Building the link in JS keeps the page secure while preserving the
  * "opens your email client, pre-filled" behaviour.
+ *
+ * `short` is the home page version: no business field, smaller message box.
  */
-export default function ContactForm({ contactEmail }: { contactEmail: string }) {
+export default function ContactForm({
+  contactEmail,
+  short = false,
+}: {
+  contactEmail: string;
+  short?: boolean;
+}) {
+  const [opened, setOpened] = useState(false);
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
@@ -24,11 +35,13 @@ export default function ContactForm({ contactEmail }: { contactEmail: string }) 
     const body =
       `Name: ${name}\n` +
       `Email: ${email}\n` +
-      `Business: ${business}\n\n` +
+      (short ? "\n" : `Business: ${business}\n\n`) +
       `${message}`;
     window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`;
+    // Nothing is cleared, so a visitor whose email app does not open loses nothing.
+    window.setTimeout(() => setOpened(true), 600);
   };
 
   return (
@@ -37,6 +50,8 @@ export default function ContactForm({ contactEmail }: { contactEmail: string }) 
         type="text"
         name="name"
         placeholder="Your name"
+        aria-label="Your name"
+        autoComplete="name"
         required
         className={inputClass}
       />
@@ -44,27 +59,44 @@ export default function ContactForm({ contactEmail }: { contactEmail: string }) 
         type="email"
         name="email"
         placeholder="Email address"
+        aria-label="Email address"
+        autoComplete="email"
         required
         className={inputClass}
       />
-      <input
-        type="text"
-        name="business"
-        placeholder="Business name (optional)"
-        className={inputClass}
-      />
+      {!short && (
+        <input
+          type="text"
+          name="business"
+          placeholder="Business name (optional)"
+          aria-label="Business name (optional)"
+          autoComplete="organization"
+          className={inputClass}
+        />
+      )}
       <textarea
         name="message"
-        rows={5}
-        placeholder="What are you trying to do? (e.g. new website, more leads, social posts)"
+        rows={short ? 3 : 5}
+        placeholder={
+          short
+            ? "Tell us about your business..."
+            : "What are you trying to do? (e.g. new website, more leads, social posts)"
+        }
+        aria-label="Message"
+        maxLength={1200}
         className={inputClass}
       />
       <button
         type="submit"
-        className="inline-flex h-12 items-center justify-center rounded-full border border-[rgba(201,168,76,0.4)] bg-[#C9A84C]/5 px-7 text-sm font-medium text-[#C9A84C] transition-all duration-300 hover:bg-[#C9A84C] hover:text-[#070910]"
+        className={`inline-flex h-12 items-center justify-center rounded-full border border-[rgba(201,168,76,0.4)] bg-[#C9A84C]/5 px-7 text-sm font-medium text-[#C9A84C] transition-all duration-300 hover:bg-[#C9A84C] hover:text-[#070910] ${
+          short ? "mx-auto" : ""
+        }`}
       >
         Send message →
       </button>
+      <div aria-live="polite" className="text-sm leading-relaxed">
+        {opened && <EmailOpenedNote contactEmail={contactEmail} />}
+      </div>
     </form>
   );
 }

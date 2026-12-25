@@ -58,7 +58,8 @@ export default function SuccessCards() {
   return (
     <section
       id="examples"
-      className="relative border-t border-[rgba(201,168,76,0.08)] bg-[#03040A]"
+      // Clipped: the cards wait 60px off to the side, which made phones lay the page out wider than the screen.
+      className="relative overflow-x-clip border-t border-[rgba(201,168,76,0.08)] bg-[#03040A]"
     >
       <div
         aria-hidden

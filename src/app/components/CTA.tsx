@@ -1,10 +1,11 @@
 "use client";
 
-import { Fragment, useRef, useState, type FormEvent } from "react";
+import { Fragment, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { gsap } from "../lib/gsap";
+import ContactForm from "./ContactForm";
 
 const HEADLINE = "Ready to grow your business?";
 const HEADLINE_WORDS = HEADLINE.split(" ");
@@ -27,9 +28,6 @@ type CTAProps = {
   contactEmail: string;
   contactPhones: ContactPhone[];
 };
-
-const inputClass =
-  "w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-[#F0F2FF] placeholder:text-[#8892A4] transition-all duration-200 focus:border-[rgba(201,168,76,0.4)] focus:outline-none focus:ring-1 focus:ring-[rgba(201,168,76,0.25)]";
 
 export default function CTA({
   calendlyUrl,
@@ -85,22 +83,6 @@ export default function CTA({
     } catch {
       /* clipboard unavailable — no-op */
     }
-  };
-
-  // Build a mailto: link from the field values instead of using
-  // action="mailto:" — a form whose action is mailto is flagged as an
-  // insecure form endpoint (Mixed Content) on HTTPS pages.
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
-    const subject = `New enquiry from ${name || "the Zenith AI website"}`;
-    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -209,34 +191,7 @@ export default function CTA({
           <p className="text-xs uppercase tracking-[0.3em] text-[#8892A4]">
             or send a quick message
           </p>
-          <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3">
-            <input
-              type="text"
-              name="name"
-              placeholder="Your name"
-              required
-              className={inputClass}
-            />
-            <input
-              type="email"
-              name="email"
-              placeholder="Email address"
-              required
-              className={inputClass}
-            />
-            <textarea
-              name="message"
-              rows={3}
-              placeholder="Tell us about your business..."
-              className={inputClass}
-            />
-            <button
-              type="submit"
-              className="mx-auto inline-flex h-12 items-center justify-center rounded-full border border-[rgba(201,168,76,0.4)] bg-[#C9A84C]/5 px-7 text-sm font-medium text-[#C9A84C] transition-all duration-300 hover:bg-[#C9A84C] hover:text-[#070910] sm:w-auto"
-            >
-              Send message →
-            </button>
-          </form>
+          <ContactForm contactEmail={contactEmail} short />
         </motion.div>
 
         <motion.div
@@ -251,53 +206,55 @@ export default function CTA({
         >
           {contactPhones.map((phone, i) => (
             <Fragment key={phone.tel}>
-              <button
-                type="button"
-                onClick={() => copyPhone(i, phone.tel)}
-                className="group/contact inline-flex items-center gap-2 transition-colors hover:text-[#F0F2FF]"
-                aria-label={`Copy phone number ${phone.display}`}
-              >
+              <span className="group/contact inline-flex items-center gap-2 transition-colors hover:text-[#F0F2FF]">
                 <a
                   href={`tel:${phone.tel}`}
                   className="underline-offset-4 hover:underline"
-                  onClick={(e) => e.stopPropagation()}
                 >
                   {phone.display}
                 </a>
-                {copiedPhoneIdx === i ? (
-                  <Check size={13} className="text-emerald-400" />
-                ) : (
-                  <Copy
-                    size={13}
-                    className="opacity-50 transition-opacity group-hover/contact:opacity-100"
-                  />
-                )}
-              </button>
+                <button
+                  type="button"
+                  onClick={() => copyPhone(i, phone.tel)}
+                  aria-label={`Copy phone number ${phone.display}`}
+                  className="-m-2 p-2"
+                >
+                  {copiedPhoneIdx === i ? (
+                    <Check size={13} className="text-emerald-400" />
+                  ) : (
+                    <Copy
+                      size={13}
+                      className="opacity-50 transition-opacity group-hover/contact:opacity-100"
+                    />
+                  )}
+                </button>
+              </span>
               <span className="hidden text-[#8892A4] sm:inline">·</span>
             </Fragment>
           ))}
-          <button
-            type="button"
-            onClick={() => copy(contactEmail, setCopiedEmail)}
-            className="group/contact inline-flex items-center gap-2 transition-colors hover:text-[#F0F2FF]"
-            aria-label={`Copy email ${contactEmail}`}
-          >
+          <span className="group/contact inline-flex items-center gap-2 transition-colors hover:text-[#F0F2FF]">
             <a
               href={`mailto:${contactEmail}`}
               className="underline-offset-4 hover:underline"
-              onClick={(e) => e.stopPropagation()}
             >
               {contactEmail}
             </a>
-            {copiedEmail ? (
-              <Check size={13} className="text-emerald-400" />
-            ) : (
-              <Copy
-                size={13}
-                className="opacity-50 transition-opacity group-hover/contact:opacity-100"
-              />
-            )}
-          </button>
+            <button
+              type="button"
+              onClick={() => copy(contactEmail, setCopiedEmail)}
+              aria-label={`Copy email ${contactEmail}`}
+              className="-m-2 p-2"
+            >
+              {copiedEmail ? (
+                <Check size={13} className="text-emerald-400" />
+              ) : (
+                <Copy
+                  size={13}
+                  className="opacity-50 transition-opacity group-hover/contact:opacity-100"
+                />
+              )}
+            </button>
+          </span>
         </motion.div>
       </div>
     </section>

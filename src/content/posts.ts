@@ -8,6 +8,8 @@
 export type PostSection = {
   /** Rendered as an H2. Omit for intro paragraphs before the first heading. */
   heading?: string;
+  /** Rendered as an H3, for a step under the H2 above it. */
+  subheading?: string;
   paragraphs: string[];
 };
 
@@ -245,6 +247,278 @@ export const posts: Post[] = [
       heading: "Want to know where you rank right now?",
       body: "Get a free SEO audit. We will show you your current rankings, what your Ottawa competitors are doing, and the fastest wins — no obligation.",
       label: "Get a Free SEO Audit",
+    },
+  },
+  {
+    slug: "google-business-profile-ottawa-guide",
+    title: "How to Set Up and Optimize Your Google Business Profile in Ottawa",
+    description:
+      "Step-by-step GBP setup for Ottawa businesses: claim, verify, optimize NAP, categories, reviews, posts. The cheapest local SEO win available.",
+    publishedAt: "2026-07-18",
+    readingTime: "2 min read",
+    sections: [
+      {
+        heading: "Why your Google Business Profile (GBP) matters in Ottawa",
+        paragraphs: [
+          "When someone in Ottawa searches “plumber near me” or “web designer Orleans,” Google shows a map pack before any website. If your GBP is incomplete, you're invisible to the highest-intent local customers.",
+        ],
+      },
+      {
+        heading: "Claiming and verifying your profile",
+        paragraphs: [],
+      },
+      {
+        subheading: "Step 1 — Claim it",
+        paragraphs: [
+          "Search your business on Google Maps. If unclaimed, select “Own this business?” and start verification.",
+        ],
+      },
+      {
+        subheading: "Step 2 — Verify by postcard or phone",
+        paragraphs: [
+          "Google typically mails a code within 5–14 days. Enter it promptly or verification expires.",
+        ],
+      },
+      {
+        heading: "Optimizing the core fields",
+        paragraphs: [],
+      },
+      {
+        subheading: "Name, address, phone (NAP) consistency",
+        paragraphs: [
+          "Your NAP must match your website and every directory exactly — including “Ottawa, ON” formatting.",
+        ],
+      },
+      {
+        subheading: "Categories",
+        paragraphs: [
+          "Pick a primary category (e.g., “Web designer”) and 2–3 secondary ones. Don't keyword-stuff.",
+        ],
+      },
+      {
+        subheading: "Business description",
+        paragraphs: [
+          "Write 250+ characters mentioning Ottawa and your core services naturally.",
+        ],
+      },
+      {
+        heading: "Driving reviews (the local SEO multiplier)",
+        paragraphs: [],
+      },
+      {
+        subheading: "Ask at the right moment",
+        paragraphs: [
+          "Request a review right after a job well done — via a short follow-up text with a direct link.",
+        ],
+      },
+      {
+        subheading: "Respond to every review",
+        paragraphs: [
+          "Google rewards engagement. Thank positive reviewers; resolve negatives professionally.",
+        ],
+      },
+      {
+        heading: "Posts, photos, and Q&A",
+        paragraphs: [
+          "Upload Ottawa-specific photos weekly and use GBP Posts for offers and updates.",
+        ],
+      },
+      {
+        heading: "Next steps",
+        paragraphs: [
+          "A fully optimized GBP is the cheapest local SEO win available. Need help? Zenith AI sets up and manages GBP for Ottawa businesses.",
+        ],
+      },
+    ],
+    relatedService: {
+      name: "Local SEO in Ottawa",
+      href: "/services/seo-ottawa",
+      blurb:
+        "Google Business Profile optimization, citations, and local content — done consistently, reported in plain English.",
+    },
+    cta: {
+      heading: "Want to know where you rank right now?",
+      body: "Get a free SEO audit. We will show you your current rankings, what your Ottawa competitors are doing, and the fastest wins — no obligation.",
+      label: "Get a Free SEO Audit",
+    },
+  },
+  {
+    slug: "website-maintenance-checklist-ottawa-2026",
+    title: "Website Maintenance Checklist for Ottawa Businesses (2026)",
+    description:
+      "Monthly, quarterly, and annual website maintenance for Ottawa businesses: backups, speed, SEO health, content refresh, hosting, accessibility.",
+    publishedAt: "2026-07-18",
+    readingTime: "2 min read",
+    sections: [
+      {
+        heading: "Why maintenance matters more than launch",
+        paragraphs: [
+          "Most Ottawa business owners treat a website like a brochure: build it once, forget it. But search rankings, security, and conversions all decay without upkeep. A maintained site outranks a stale one every time.",
+        ],
+      },
+      {
+        heading: "Monthly essentials",
+        paragraphs: [],
+      },
+      {
+        subheading: "Backups and updates",
+        paragraphs: [
+          "Verify automated backups ran and apply CMS/plugin/theme updates. An unpatched site is a hack waiting to happen.",
+        ],
+      },
+      {
+        subheading: "Speed check",
+        paragraphs: [
+          "Run PageSpeed Insights monthly. Ottawa users on mobile expect sub-3-second loads; a slow site bleeds leads.",
+        ],
+      },
+      {
+        heading: "Quarterly essentials",
+        paragraphs: [],
+      },
+      {
+        subheading: "SEO health audit",
+        paragraphs: [
+          "Check indexed pages in Google Search Console, fix coverage errors, and refresh thin content.",
+        ],
+      },
+      {
+        subheading: "Content refresh",
+        paragraphs: [
+          "Update pricing, service areas, and testimonials. Add a blog post per quarter to signal activity.",
+        ],
+      },
+      {
+        heading: "Annual essentials",
+        paragraphs: [],
+      },
+      {
+        subheading: "Hosting and domain review",
+        paragraphs: [
+          "Confirm renewal dates, review hosting performance, and consider a design refresh if conversion has slipped.",
+        ],
+      },
+      {
+        subheading: "Accessibility and compliance",
+        paragraphs: [
+          "Re-test contrast, alt text, and CASL email consent flows yearly.",
+        ],
+      },
+      {
+        heading: "Signs you're behind",
+        paragraphs: [],
+      },
+      {
+        subheading: "Traffic dropping with no reason",
+        paragraphs: [
+          "Usually a technical issue or an algorithm shift — diagnose before you spend on ads.",
+        ],
+      },
+      {
+        subheading: "Forms silently failing",
+        paragraphs: [
+          "A broken contact form can cost you leads for months unnoticed. Test it quarterly.",
+        ],
+      },
+      {
+        heading: "Let Zenith AI handle it",
+        paragraphs: [
+          "Our maintenance plans cover backups, updates, speed, and SEO monitoring so you focus on the business, not the backend.",
+        ],
+      },
+    ],
+    relatedService: {
+      name: "Web Design in Ottawa",
+      href: "/services/web-design-ottawa",
+      blurb:
+        "Fast, mobile-first websites for Ottawa small businesses — from $49.99/month all-in, or $499.99 one-time.",
+    },
+    cta: {
+      heading: "Not sure if your site is the problem?",
+      body: "Book a free call. We will look at your current site together and tell you honestly whether it needs a refresh, a rebuild, or just better SEO.",
+      label: "Book a Free Call",
+    },
+  },
+  {
+    slug: "why-ottawa-small-businesses-need-ai-automation-2026",
+    title: "Why Ottawa Small Businesses Should Care About AI Automation in 2026",
+    description:
+      "AI automation is the edge Ottawa small businesses need against national chains. Capture leads at 2am, book jobs automatically, follow up without manual email.",
+    publishedAt: "2026-07-18",
+    readingTime: "2 min read",
+    sections: [
+      {
+        paragraphs: [
+          "Ottawa's small businesses are competing with national chains and funded startups that already use AI to answer leads at 2 a.m., book jobs automatically, and follow up without a single manual email. AI automation is no longer a “big company” luxury — for a local shop on Bank Street or a contractor in Kanata, it's the difference between winning the inquiry and losing it to someone faster.",
+        ],
+      },
+      {
+        heading: "What AI automation actually means for a local business",
+        paragraphs: [],
+      },
+      {
+        subheading: "Automating the lead capture",
+        paragraphs: [
+          "Most Ottawa SMB websites still rely on a contact form that dumps into an inbox nobody watches on weekends. AI automation can triage that inquiry, tag it by service, and push it to your phone — instantly.",
+        ],
+      },
+      {
+        subheading: "Automating follow-up",
+        paragraphs: [
+          "Studies show most leads go cold because the first reply takes too long. An AI assistant can send a personalized acknowledgment within seconds and book a call without you lifting a finger.",
+        ],
+      },
+      {
+        subheading: "Automating routine admin",
+        paragraphs: [
+          "Invoicing reminders, appointment reschedules, FAQ answers — these eat 10+ hours a week for most owners. Automation hands that back.",
+        ],
+      },
+      {
+        heading: "AI automation use cases specific to Ottawa industries",
+        paragraphs: [],
+      },
+      {
+        subheading: "Home services and trades",
+        paragraphs: [
+          "Dispatch, quote requests, and seasonal maintenance reminders can run on autopilot.",
+        ],
+      },
+      {
+        subheading: "Professional services",
+        paragraphs: [
+          "Lawyers, accountants, and consultants can use AI to pre-qualify intakes and route urgent matters.",
+        ],
+      },
+      {
+        subheading: "Retail and restaurants",
+        paragraphs: [
+          "Inventory alerts, review-request flows, and loyalty nudges keep customers coming back.",
+        ],
+      },
+      {
+        heading: "How Zenith AI builds it",
+        paragraphs: [
+          "We design automation that plugs into the tools you already use — no rip-and-replace. Start with one workflow (like missed-call text-back) and expand as you see ROI.",
+        ],
+      },
+      {
+        heading: "Getting started",
+        paragraphs: [
+          "Book a free 30-minute call. We'll map the three workflows costing you the most time and show the automation that fixes each.",
+        ],
+      },
+    ],
+    relatedService: {
+      name: "AI Automation in Ottawa",
+      href: "/services/ai-automation-ottawa",
+      blurb:
+        "Custom workflows for emails, reports, scheduling, and follow-ups — from $49.99/month, as an add-on or stand-alone.",
+    },
+    cta: {
+      heading: "Ready to stop doing it by hand?",
+      body: "Book a free 30-minute intro call. We will map your repetitive work and pick the workflow worth automating first.",
+      label: "Book a Free Call",
     },
   },
 ];

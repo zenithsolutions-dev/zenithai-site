@@ -169,13 +169,29 @@ export default async function BlogPostPage({ params }: PageProps) {
       <section className="relative border-t border-[rgba(201,168,76,0.08)] bg-[#070910]">
         <div className="mx-auto max-w-3xl px-6 py-16 sm:px-8 sm:py-24">
           {post.sections.map((section, si) => (
-            <div key={si} className={si > 0 ? "mt-12" : undefined}>
+            <div
+              key={si}
+              className={si === 0 ? undefined : section.subheading ? "mt-8" : "mt-12"}
+            >
               {section.heading ? (
                 <h2 className="font-[var(--font-playfair)] text-2xl tracking-tight text-[#F0F2FF] sm:text-3xl">
                   {section.heading}
                 </h2>
               ) : null}
-              <div className={section.heading ? "mt-5 space-y-5" : "space-y-5"}>
+              {section.subheading ? (
+                <h3 className="text-lg font-medium text-[#F0F2FF] sm:text-xl">
+                  {section.subheading}
+                </h3>
+              ) : null}
+              <div
+                className={
+                  section.heading
+                    ? "mt-5 space-y-5"
+                    : section.subheading
+                      ? "mt-3 space-y-5"
+                      : "space-y-5"
+                }
+              >
                 {section.paragraphs.map((para, pi) => (
                   <p
                     key={pi}

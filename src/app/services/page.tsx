@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Bot,
   Check,
   Globe,
   Megaphone,
@@ -61,6 +62,12 @@ const services: ServiceCard[] = [
     body: "Fully managed Instagram, Facebook, and TikTok. We create the content, keep your posting consistent, and handle engagement — so you stay top of mind locally.",
     href: "/services/social-media-ottawa",
   },
+  {
+    icon: Bot,
+    name: "AI Automation",
+    body: "Custom workflows that capture leads, request reviews, handle booking reminders, and take repetitive admin off your team.",
+    href: "/services/ai-automation-ottawa",
+  },
 ];
 
 const whyPoints: { title: string; body: string }[] = [
@@ -116,8 +123,8 @@ export default function ServicesPage() {
             </span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[#B0B8C6]">
-            Websites, local SEO, and social media — three services, one team,
-            all priced for what Ottawa small businesses can actually afford.
+            Websites, local SEO, social media, and AI automation — four services,
+            one team, all priced for what Ottawa small businesses can actually afford.
           </p>
         </div>
       </section>
@@ -125,7 +132,7 @@ export default function ServicesPage() {
       {/* 2. Services grid */}
       <section className="relative border-t border-[rgba(201,168,76,0.08)] bg-[#070910]">
         <div className="mx-auto max-w-7xl px-6 py-20 sm:px-8 sm:py-32">
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {services.map((s) => (
               <article
                 key={s.name}

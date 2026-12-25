@@ -33,13 +33,13 @@ export default function SiteFooter({
       <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 sm:py-20">
         <div className="grid gap-12 sm:grid-cols-2 md:grid-cols-4 md:gap-10">
           <div className="md:col-span-1">
-            <a
-              href="#top"
+            <Link
+              href="/#top"
               className="inline-flex items-center"
               aria-label="Zenith AI — home"
             >
               <ZenithMark className="h-12 w-auto" />
-            </a>
+            </Link>
             <p className="mt-5 text-sm leading-relaxed text-[#B0B8C6]">
               AI-powered marketing for Ottawa small businesses. Built faster,
               priced for what local businesses can actually afford.
@@ -73,6 +73,14 @@ export default function SiteFooter({
                   className="transition-colors hover:text-[#F0F2FF]"
                 >
                   Social media
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/ai-automation-ottawa"
+                  className="transition-colors hover:text-[#F0F2FF]"
+                >
+                  AI automation
                 </Link>
               </li>
               <li>

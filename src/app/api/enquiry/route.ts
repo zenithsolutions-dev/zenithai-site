@@ -24,9 +24,10 @@ export async function POST(request: Request) {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(enquiry),
+      redirect: "error", // a followed redirect turns the POST into a GET that answers 200 and stores nothing
       signal: AbortSignal.timeout(6000),
     });
-    if (res.ok) return new Response(null, { status: 204 });
+    if (res.ok && (await res.json()).sent === true) return new Response(null, { status: 204 });
     console.error("enquiry not taken by Zen:", res.status);
   } catch (e) {
     console.error("enquiry did not reach Zen:", (e as Error).name);

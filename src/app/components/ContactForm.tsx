@@ -30,11 +30,9 @@ export default function ContactForm({
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "sending") return;
-    const form = e.currentTarget;
-    const data = new FormData(form);
+    const data = new FormData(e.currentTarget);
     setStatus("sending");
     if (await sendEnquiry(data)) {
-      form.reset();
       setStatus("received");
       return;
     }
@@ -63,6 +61,7 @@ export default function ContactForm({
         placeholder="Your name"
         aria-label="Your name"
         autoComplete="name"
+        maxLength={80}
         required
         className={inputClass}
       />
@@ -72,6 +71,7 @@ export default function ContactForm({
         placeholder="Email address"
         aria-label="Email address"
         autoComplete="email"
+        maxLength={200}
         required
         className={inputClass}
       />
@@ -82,6 +82,7 @@ export default function ContactForm({
           placeholder="Business name (optional)"
           aria-label="Business name (optional)"
           autoComplete="organization"
+          maxLength={120}
           className={inputClass}
         />
       )}
@@ -99,8 +100,8 @@ export default function ContactForm({
       />
       <button
         type="submit"
-        disabled={status === "sending"}
-        className={`disabled:cursor-wait disabled:opacity-70 inline-flex h-12 items-center justify-center rounded-full border border-[rgba(201,168,76,0.4)] bg-[#C9A84C]/5 px-7 text-sm font-medium text-[#C9A84C] transition-all duration-300 hover:bg-[#C9A84C] hover:text-[#070910] ${
+        aria-disabled={status === "sending"}
+        className={`aria-disabled:cursor-wait aria-disabled:opacity-70 inline-flex h-12 items-center justify-center rounded-full border border-[rgba(201,168,76,0.4)] bg-[#C9A84C]/5 px-7 text-sm font-medium text-[#C9A84C] transition-all duration-300 hover:bg-[#C9A84C] hover:text-[#070910] ${
           short ? "mx-auto" : ""
         }`}
       >

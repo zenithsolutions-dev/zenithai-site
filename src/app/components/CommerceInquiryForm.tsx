@@ -33,13 +33,10 @@ export default function CommerceInquiryForm({ contactEmail }: { contactEmail: st
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "sending") return;
-    const form = e.currentTarget;
-    const data = new FormData(form);
+    const data = new FormData(e.currentTarget);
     const read = (key: string) => String(data.get(key) ?? "");
     setStatus("sending");
     if (await sendEnquiry(data)) {
-      form.reset();
-      setInterest("");
       setStatus("received");
       return;
     }
@@ -66,25 +63,25 @@ export default function CommerceInquiryForm({ contactEmail }: { contactEmail: st
           <label htmlFor="ci-name" className={labelClass}>
             Name
           </label>
-          <input id="ci-name" name="name" type="text" required autoComplete="name" className={fieldClass} />
+          <input id="ci-name" name="name" type="text" required autoComplete="name" maxLength={80} className={fieldClass} />
         </div>
         <div>
           <label htmlFor="ci-email" className={labelClass}>
             Email
           </label>
-          <input id="ci-email" name="email" type="email" required autoComplete="email" className={fieldClass} />
+          <input id="ci-email" name="email" type="email" required autoComplete="email" maxLength={200} className={fieldClass} />
         </div>
         <div>
           <label htmlFor="ci-business" className={labelClass}>
             Business name <span className="text-[#8892A4]">(optional)</span>
           </label>
-          <input id="ci-business" name="business" type="text" autoComplete="organization" className={fieldClass} />
+          <input id="ci-business" name="business" type="text" autoComplete="organization" maxLength={120} className={fieldClass} />
         </div>
         <div>
           <label htmlFor="ci-phone" className={labelClass}>
             Phone <span className="text-[#8892A4]">(optional)</span>
           </label>
-          <input id="ci-phone" name="phone" type="tel" autoComplete="tel" className={fieldClass} />
+          <input id="ci-phone" name="phone" type="tel" autoComplete="tel" maxLength={40} className={fieldClass} />
         </div>
       </div>
 
@@ -132,8 +129,8 @@ export default function CommerceInquiryForm({ contactEmail }: { contactEmail: st
 
       <button
         type="submit"
-        disabled={status === "sending"}
-        className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#C9A84C] px-8 text-sm font-semibold text-[#070910] shadow-[0_8px_24px_-8px_rgba(201,168,76,0.55)] transition-colors duration-200 hover:bg-[#FFE08A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFE08A] disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:self-start"
+        aria-disabled={status === "sending"}
+        className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#C9A84C] px-8 text-sm font-semibold text-[#070910] shadow-[0_8px_24px_-8px_rgba(201,168,76,0.55)] transition-colors duration-200 hover:bg-[#FFE08A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFE08A] aria-disabled:cursor-wait aria-disabled:opacity-70 sm:w-auto sm:self-start"
       >
         {status === "sending" ? "Sending…" : "Send my inquiry"}
       </button>

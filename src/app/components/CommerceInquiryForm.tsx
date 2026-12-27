@@ -2,13 +2,15 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { INTERESTS, buildInquiryMailto } from "../lib/commerceInquiry";
+import { sendEnquiry } from "../lib/enquiry";
 import EmailOpenedNote from "./EmailOpenedNote";
+import EnquiryReceivedNote from "./EnquiryReceivedNote";
 
 const fieldClass =
   "w-full rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 text-sm text-[#F0F2FF] placeholder:text-[#8892A4] transition-colors duration-200 focus:border-[rgba(201,168,76,0.6)] focus:outline-none focus:ring-1 focus:ring-[rgba(201,168,76,0.4)]";
 const labelClass = "mb-1.5 block text-sm text-[#D5DAE3]";
 
-type Status = "idle" | "opening" | "opened" | "failed";
+type Status = "idle" | "sending" | "received" | "opened" | "failed";
 
 /**
  * Links anywhere on the page with data-interest="<one of INTERESTS>" pick that
@@ -28,12 +30,19 @@ export default function CommerceInquiryForm({ contactEmail }: { contactEmail: st
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (status === "opening") return;
-    const data = new FormData(e.currentTarget);
+    if (status === "sending") return;
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const read = (key: string) => String(data.get(key) ?? "");
-    setStatus("opening");
+    setStatus("sending");
+    if (await sendEnquiry(data)) {
+      form.reset();
+      setInterest("");
+      setStatus("received");
+      return;
+    }
     try {
       // The fields stay filled: nothing is cleared, so a visitor whose email app does not open loses nothing.
       window.location.href = buildInquiryMailto(contactEmail, {
@@ -123,13 +132,14 @@ export default function CommerceInquiryForm({ contactEmail }: { contactEmail: st
 
       <button
         type="submit"
-        disabled={status === "opening"}
+        disabled={status === "sending"}
         className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#C9A84C] px-8 text-sm font-semibold text-[#070910] shadow-[0_8px_24px_-8px_rgba(201,168,76,0.55)] transition-colors duration-200 hover:bg-[#FFE08A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFE08A] disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:self-start"
       >
-        {status === "opening" ? "Opening your email…" : "Send my inquiry"}
+        {status === "sending" ? "Sending…" : "Send my inquiry"}
       </button>
 
       <div aria-live="polite" className="text-sm leading-relaxed">
+        {status === "received" && <EnquiryReceivedNote />}
         {status === "opened" && <EmailOpenedNote contactEmail={contactEmail} />}
         {status === "failed" && (
           <p className="text-[#F3A6A6]">

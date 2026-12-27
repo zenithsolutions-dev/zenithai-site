@@ -1,5 +1,5 @@
-// Commerce Systems inquiry: the site has no mail backend, so the form opens the visitor's
-// email app with the inquiry written out (same approach as ContactForm, kept in one tested place).
+// Commerce Systems inquiry, the way back: when our server cannot take the message (see enquiry.ts), the form
+// opens the visitor's email app with the inquiry written out (same approach as ContactForm, kept in one tested place).
 
 export const INTERESTS = [
   "POS",

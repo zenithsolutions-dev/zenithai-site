@@ -1,13 +1,16 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { sendEnquiry } from "../lib/enquiry";
 import EmailOpenedNote from "./EmailOpenedNote";
+import EnquiryReceivedNote from "./EnquiryReceivedNote";
 
 const inputClass =
   "w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-[#F0F2FF] placeholder:text-[#8892A4] transition-all duration-200 focus:border-[rgba(201,168,76,0.4)] focus:outline-none focus:ring-1 focus:ring-[rgba(201,168,76,0.25)]";
 
 /**
- * Contact form that composes a mailto: link from the field values on submit.
+ * Contact form that sends the message to us. If our server cannot take it, it
+ * composes a mailto: link from the field values instead.
  * We deliberately do NOT use action="mailto:" — a form whose action is a
  * mailto endpoint is reported as an insecure form (Mixed Content) on HTTPS.
  * Building the link in JS keeps the page secure while preserving the
@@ -22,11 +25,19 @@ export default function ContactForm({
   contactEmail: string;
   short?: boolean;
 }) {
-  const [opened, setOpened] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "received" | "opened">("idle");
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    if (status === "sending") return;
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    setStatus("sending");
+    if (await sendEnquiry(data)) {
+      form.reset();
+      setStatus("received");
+      return;
+    }
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
     const business = String(data.get("business") ?? "").trim();
@@ -41,7 +52,7 @@ export default function ContactForm({
       subject
     )}&body=${encodeURIComponent(body)}`;
     // Nothing is cleared, so a visitor whose email app does not open loses nothing.
-    window.setTimeout(() => setOpened(true), 600);
+    window.setTimeout(() => setStatus("opened"), 600);
   };
 
   return (
@@ -88,14 +99,16 @@ export default function ContactForm({
       />
       <button
         type="submit"
-        className={`inline-flex h-12 items-center justify-center rounded-full border border-[rgba(201,168,76,0.4)] bg-[#C9A84C]/5 px-7 text-sm font-medium text-[#C9A84C] transition-all duration-300 hover:bg-[#C9A84C] hover:text-[#070910] ${
+        disabled={status === "sending"}
+        className={`disabled:cursor-wait disabled:opacity-70 inline-flex h-12 items-center justify-center rounded-full border border-[rgba(201,168,76,0.4)] bg-[#C9A84C]/5 px-7 text-sm font-medium text-[#C9A84C] transition-all duration-300 hover:bg-[#C9A84C] hover:text-[#070910] ${
           short ? "mx-auto" : ""
         }`}
       >
-        Send message →
+        {status === "sending" ? "Sending…" : "Send message →"}
       </button>
       <div aria-live="polite" className="text-sm leading-relaxed">
-        {opened && <EmailOpenedNote contactEmail={contactEmail} />}
+        {status === "received" && <EnquiryReceivedNote />}
+        {status === "opened" && <EmailOpenedNote contactEmail={contactEmail} />}
       </div>
     </form>
   );

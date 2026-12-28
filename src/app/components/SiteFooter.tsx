@@ -209,7 +209,15 @@ export default function SiteFooter({
       />
 
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-6 text-xs text-[#8892A4] sm:flex-row sm:px-8">
-        <p>© {new Date().getFullYear()} Zenith AI. All rights reserved.</p>
+        <p>
+          © {new Date().getFullYear()} Zenith AI. All rights reserved.{" "}
+          <Link
+            href="/privacy"
+            className="ml-2 underline underline-offset-4 transition-colors hover:text-[#F0F2FF]"
+          >
+            Privacy
+          </Link>
+        </p>
         <span className="flex items-center gap-1.5">
           Made with
           <MapleLeaf className="h-3 w-3 text-[#C9A84C]" />

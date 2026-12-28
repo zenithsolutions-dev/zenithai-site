@@ -215,6 +215,8 @@ export default function RootLayout({
             gtag('config', '${GA_MEASUREMENT_ID}');
           `}
         </Script>
+        {/* Maya, the AI assistant. Without its key the app sends an empty script and there is no button. */}
+        <Script src="https://zenith-hq-ten.vercel.app/hi/embed.js" strategy="lazyOnload" />
       </body>
     </html>
   );

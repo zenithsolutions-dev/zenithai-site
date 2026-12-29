@@ -59,6 +59,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.7,
     },
+    {
+      url: `${SITE_URL}/privacy`,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
     // Post URLs derive from the posts array so new posts are picked up
     // automatically — no second list to keep in sync.
     ...posts.map((post) => ({

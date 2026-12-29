@@ -147,6 +147,14 @@ export default function SiteFooter({
                   Contact
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/privacy"
+                  className="transition-colors hover:text-[#F0F2FF]"
+                >
+                  Privacy policy
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -232,7 +232,7 @@ export default function OurWork() {
           </p>
         </motion.div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 wrap-anywhere md:grid-cols-2">
           {portfolio.map((p, i) => (
             <div
               key={p.title}

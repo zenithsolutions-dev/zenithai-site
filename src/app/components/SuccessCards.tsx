@@ -79,7 +79,7 @@ export default function SuccessCards() {
           <p className="mb-4 text-xs font-medium uppercase tracking-[0.35em] text-[#C9A84C]">
             What success looks like
           </p>
-          <h2 className="font-[var(--font-playfair)] text-4xl tracking-tight text-[#F0F2FF] sm:text-6xl">
+          <h2 className="wrap-anywhere font-[var(--font-playfair)] text-4xl tracking-tight text-[#F0F2FF] sm:text-6xl">
             Real outcomes,{" "}
             <span className="italic text-[#8892A4]">real Ottawa businesses.</span>
           </h2>

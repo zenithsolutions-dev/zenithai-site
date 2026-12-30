@@ -27,7 +27,7 @@ export default function HeroText({ calendlyUrl }: { calendlyUrl: string }) {
           Ottawa <span className="mx-2 text-[#8892A4]">·</span> AI-Native Studio
         </p>
 
-        <h1 className="font-[var(--font-playfair)] text-5xl font-medium leading-[1.05] tracking-tight text-[#F0F2FF] sm:text-7xl lg:text-[5.5rem]">
+        <h1 className="font-[var(--font-playfair)] wrap-anywhere text-5xl font-medium leading-[1.05] tracking-tight text-[#F0F2FF] sm:text-7xl lg:text-[5.5rem]">
           <span className="block">
             {line1Words.map((w, i) => (
               <span

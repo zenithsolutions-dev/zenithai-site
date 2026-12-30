@@ -49,9 +49,10 @@ function Hero() {
   return (
     <section
       id="hero-trigger"
-      className="relative h-[220vh] bg-[#03040A]"
+      className="relative min-h-[220vh] bg-[#03040A]"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
+      {/* min-h, not h: large text and short screens need more than one screen, and a fixed height hid the buttons. */}
+      <div className="sticky top-0 min-h-screen w-full overflow-hidden">
         <ParallaxBackdrop />
         <HeroText calendlyUrl={CALENDLY_URL} />
         {/* Fade to next section */}
@@ -68,7 +69,7 @@ function CommerceTeaser() {
   return (
     <section className="relative border-t border-[rgba(201,168,76,0.08)] bg-[#070910]">
       <div className="mx-auto max-w-7xl px-6 py-20 sm:px-8 sm:py-24">
-        <div className="grid gap-8 rounded-3xl border border-[rgba(201,168,76,0.25)] bg-gradient-to-br from-[#C9A84C]/[0.08] to-transparent p-6 sm:p-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
+        <div className="grid gap-8 wrap-anywhere rounded-3xl border border-[rgba(201,168,76,0.25)] bg-gradient-to-br from-[#C9A84C]/[0.08] to-transparent p-6 sm:p-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
           <div>
             <h2 className="font-[var(--font-playfair)] text-3xl tracking-tight text-[#F0F2FF] sm:text-5xl">
               Zenith Commerce Systems
@@ -88,7 +89,7 @@ function CommerceTeaser() {
           <div className="lg:justify-self-end">
             <a
               href="/commerce-systems"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#C9A84C] px-7 text-sm font-semibold text-[#070910] shadow-[0_8px_24px_-8px_rgba(201,168,76,0.55)] transition-colors duration-200 hover:bg-[#FFE08A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFE08A]"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#C9A84C] px-7 py-2 text-center text-sm font-semibold text-[#070910] shadow-[0_8px_24px_-8px_rgba(201,168,76,0.55)] transition-colors duration-200 hover:bg-[#FFE08A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFE08A]"
             >
               Explore Commerce Systems
             </a>
